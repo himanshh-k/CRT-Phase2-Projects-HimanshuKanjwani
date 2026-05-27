@@ -1,0 +1,6 @@
+com\insurance\claimservice\entity\Claim$ClaimBuilder.class
+com\insurance\claimservice\entity\Claim.class
+com\insurance\claimservice\repository\ClaimRepository.class
+com\insurance\claimservice\controller\ClaimController.class
+com\insurance\claimservice\config\AppConfig.class
+com\insurance\claimservice\ClaimServiceApplication.class

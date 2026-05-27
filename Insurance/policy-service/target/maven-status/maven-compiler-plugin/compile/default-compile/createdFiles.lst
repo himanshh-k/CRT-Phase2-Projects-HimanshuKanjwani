@@ -1,0 +1,6 @@
+com\insurance\policyservice\controller\PolicyController.class
+com\insurance\policyservice\repository\PolicyRepository.class
+com\insurance\policyservice\config\AppConfig.class
+com\insurance\policyservice\entity\Policy.class
+com\insurance\policyservice\PolicyServiceApplication.class
+com\insurance\policyservice\entity\Policy$PolicyBuilder.class

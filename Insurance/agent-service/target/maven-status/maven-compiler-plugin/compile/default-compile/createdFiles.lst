@@ -1,0 +1,5 @@
+com\insurance\agentservice\repository\AgentRepository.class
+com\insurance\agentservice\controller\AgentController.class
+com\insurance\agentservice\entity\Agent$AgentBuilder.class
+com\insurance\agentservice\AgentServiceApplication.class
+com\insurance\agentservice\entity\Agent.class

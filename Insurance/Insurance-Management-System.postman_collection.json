@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "Insurance Management System",
+    "description": "API collection for the microservices-based Insurance Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customer Service",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"phoneNumber\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/customer-service/api/customers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "customer-service",
+                "api",
+                "customers"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/customer-service/api/customers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "customer-service",
+                "api",
+                "customers"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policy Service",
+      "item": [
+        {
+          "name": "Create Policy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customerId\": 1,\n    \"policyType\": \"HEALTH\",\n    \"premiumAmount\": 1500.0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/policy-service/api/policies",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "policy-service",
+                "api",
+                "policies"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Approve Policy (Workflow)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/policy-service/api/policies/1/approve",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "policy-service",
+                "api",
+                "policies",
+                "1",
+                "approve"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Claim Service",
+      "item": [
+        {
+          "name": "Create Claim",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"policyId\": 1,\n    \"claimAmount\": 5000.0,\n    \"description\": \"Car accident\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/claim-service/api/claims",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "claim-service",
+                "api",
+                "claims"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Verify Claim (Workflow)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/claim-service/api/claims/1/verify",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "claim-service",
+                "api",
+                "claims",
+                "1",
+                "verify"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Service",
+      "item": [
+        {
+          "name": "Process Payment (Workflow)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"policyId\": 1,\n    \"amount\": 1500.0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/payment-service/api/payments/process",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "payment-service",
+                "api",
+                "payments",
+                "process"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Service",
+      "item": [
+        {
+          "name": "Create Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Sarah Agent\",\n    \"email\": \"sarah@example.com\",\n    \"commissionRate\": 15.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/agent-service/api/agents",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "agent-service",
+                "api",
+                "agents"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

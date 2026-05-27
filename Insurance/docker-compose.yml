@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: insurance-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: himanshu@123
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  discovery-server:
+    build: ./discovery-server
+    container_name: discovery-server
+    ports:
+      - "8761:8761"
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+    depends_on:
+      - discovery-server
+
+  customer-service:
+    build: ./customer-service
+    container_name: customer-service
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+      - DB_URL=jdbc:mysql://mysql:3306/customer_db?createDatabaseIfNotExist=true
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  policy-service:
+    build: ./policy-service
+    container_name: policy-service
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+      - DB_URL=jdbc:mysql://mysql:3306/policy_db?createDatabaseIfNotExist=true
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  claim-service:
+    build: ./claim-service
+    container_name: claim-service
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+      - DB_URL=jdbc:mysql://mysql:3306/claim_db?createDatabaseIfNotExist=true
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  payment-service:
+    build: ./payment-service
+    container_name: payment-service
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+      - DB_URL=jdbc:mysql://mysql:3306/payment_db?createDatabaseIfNotExist=true
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  agent-service:
+    build: ./agent-service
+    container_name: agent-service
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+      - DB_URL=jdbc:mysql://mysql:3306/agent_db?createDatabaseIfNotExist=true
+    depends_on:
+      mysql:
+        condition: service_healthy
+      discovery-server:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    container_name: insurance-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api-gateway

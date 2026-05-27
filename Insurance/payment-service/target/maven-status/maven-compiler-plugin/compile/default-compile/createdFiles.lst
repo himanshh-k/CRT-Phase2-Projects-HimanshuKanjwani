@@ -1,0 +1,6 @@
+com\insurance\paymentservice\PaymentServiceApplication.class
+com\insurance\paymentservice\controller\PaymentController.class
+com\insurance\paymentservice\entity\Payment$PaymentBuilder.class
+com\insurance\paymentservice\entity\Payment.class
+com\insurance\paymentservice\config\AppConfig.class
+com\insurance\paymentservice\repository\PaymentRepository.class

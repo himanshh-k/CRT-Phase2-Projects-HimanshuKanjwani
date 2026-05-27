@@ -1,0 +1,8 @@
+com\example\studentrest\StudentRestApplication.class
+com\example\studentrest\exception\EmailAlreadyExistsException.class
+com\example\studentrest\controller\StudentController.class
+com\example\studentrest\exception\GlobalExceptionHandler.class
+com\example\studentrest\service\StudentService.class
+com\example\studentrest\exception\StudentNotFoundException.class
+com\example\studentrest\repository\StudentRepository.class
+com\example\studentrest\entity\Student.class

@@ -1,0 +1,8 @@
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\StudentRestApplication.java
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\exception\GlobalExceptionHandler.java
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\exception\StudentNotFoundException.java
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\controller\StudentController.java
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\exception\EmailAlreadyExistsException.java
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\entity\Student.java
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\repository\StudentRepository.java
+C:\Users\Asus\Documents\Projects\StudentREST\src\main\java\com\example\studentrest\service\StudentService.java

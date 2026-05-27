@@ -1,0 +1,5 @@
+com\insurance\customerservice\controller\CustomerController.class
+com\insurance\customerservice\entity\Customer.class
+com\insurance\customerservice\repository\CustomerRepository.class
+com\insurance\customerservice\entity\Customer$CustomerBuilder.class
+com\insurance\customerservice\CustomerServiceApplication.class
